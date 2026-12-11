@@ -75,6 +75,11 @@ pair plus an aggregate `total` row. Stored under
 | `p90_quality`           | `float`   |                                             |
 | `unique_authors`        | `int`     | Heuristic for diversity.                    |
 | `notes`                 | `str`     | Free-form, e.g. fixture name in CI runs.    |
+| `n_unique_after_dedup`  | `int`     | Added 2026-12-11. Records left after cross-source dedup (see `specint.dedup`). Equals `n_records` when dedup is disabled. |
+| `dedup_savings`         | `float`   | Added 2026-12-11. `len(duplicates) / n_records` in `[0, 1]`. |
+| `shannon_keyword_entropy` | `float` | Added 2026-12-11. Shannon entropy (bits) over normalized keywords. Higher = more topic diversity. |
+| `author_gini`           | `float`   | Added 2026-12-11. Gini over per-author counts. `0` = uniform, `1` = dominated. |
+| `mean_procedural_density` | `float` | Added 2026-12-11. Mean of `quality.procedural_density` across records. |
 
 ## Frontend / API contract (placeholder)
 
