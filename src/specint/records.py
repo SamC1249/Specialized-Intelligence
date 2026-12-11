@@ -6,13 +6,13 @@ Every other module imports types from here. Do not redefine these locally.
 from __future__ import annotations
 
 from datetime import UTC, datetime
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from pydantic import AnyHttpUrl, BaseModel, ConfigDict, Field
 
 
-class License(str, Enum):  # noqa: UP042 - keep classic str+Enum for Pydantic compatibility
+class License(StrEnum):
     CC0 = "CC0"
     CC_BY = "CC-BY"
     CC_BY_SA = "CC-BY-SA"
@@ -94,6 +94,11 @@ class BenchmarkResult(BaseModel):
     p90_quality: float
     unique_authors: int
     notes: str = ""
+    n_unique_after_dedup: int = 0
+    dedup_savings: float = 0.0
+    shannon_keyword_entropy: float = 0.0
+    author_gini: float = 0.0
+    mean_procedural_density: float = 0.0
 
     @classmethod
     def empty(cls, source: str, query_terms: list[str], notes: str = "") -> BenchmarkResult:
@@ -108,6 +113,11 @@ class BenchmarkResult(BaseModel):
             p90_quality=0.0,
             unique_authors=0,
             notes=notes,
+            n_unique_after_dedup=0,
+            dedup_savings=0.0,
+            shannon_keyword_entropy=0.0,
+            author_gini=0.0,
+            mean_procedural_density=0.0,
         )
 
 
