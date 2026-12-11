@@ -10,6 +10,7 @@ extracted from `extmetadata.LicenseShortName`.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable
 from datetime import datetime
 from typing import Any
@@ -18,6 +19,15 @@ from specint.records import License, Provenance, SourceQuery, VideoRecord, utcno
 from specint.sources.base import BaseSource
 
 API_URL = "https://commons.wikimedia.org/w/api.php"
+
+_FILE_PREFIX_RE = re.compile(r"^file:\s*", re.IGNORECASE)
+_VIDEO_EXT_RE = re.compile(r"\.(webm|ogv|ogg|mp4|mov|mkv|avi)$", re.IGNORECASE)
+
+
+def _clean_wikimedia_title(raw: str) -> str:
+    cleaned = _FILE_PREFIX_RE.sub("", raw or "").strip()
+    cleaned = _VIDEO_EXT_RE.sub("", cleaned).strip()
+    return cleaned.replace("_", " ").strip()
 
 
 def _coerce_license(short_name: str | None) -> License:
@@ -80,6 +90,7 @@ class WikimediaCommonsSource(BaseSource):
             url = info.get("descriptionurl") or f"https://commons.wikimedia.org/wiki/{title}"
             media_url = info.get("url")
             license_enum = _coerce_license(license_value)
+            clean_title = _clean_wikimedia_title(title)
 
             record = VideoRecord(
                 id=f"wikimedia:{page_id}",
@@ -87,7 +98,7 @@ class WikimediaCommonsSource(BaseSource):
                 source_native_id=str(page_id),
                 url=url,
                 media_url=media_url if license_enum.is_redistributable else None,
-                title=title,
+                title=clean_title or title,
                 description="",
                 language=None,
                 duration_s=info.get("duration"),
