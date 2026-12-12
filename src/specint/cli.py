@@ -10,10 +10,41 @@ from datetime import date
 from pathlib import Path
 
 from specint.compare import run_comparison
-from specint.records import SourceQuery
+from specint.records import SourceQuery, VideoRecord
 from specint.sources import REGISTRY
+from specint.sources.archive_org import ArchiveOrgSource
+from specint.sources.common_crawl import CommonCrawlRecipeSource
+from specint.sources.peertube import PeerTubeSource
+from specint.sources.wikimedia import WikimediaCommonsSource
 
 DEFAULT_TERMS = ["cooking", "recipe"]
+
+FIXTURES_DIR = Path(__file__).resolve().parent.parent.parent / "tests" / "fixtures"
+
+
+def _load_fixture_records(slug: str, query: SourceQuery) -> list[VideoRecord]:
+    """Deterministic offline load that mirrors the e2e + snapshot tests."""
+    if slug == "wikimedia":
+        return WikimediaCommonsSource().parse(
+            json.loads((FIXTURES_DIR / "wikimedia/search_pasta.json").read_text()), query
+        )
+    if slug == "archive_org":
+        return ArchiveOrgSource().parse(
+            json.loads((FIXTURES_DIR / "archive_org/search_cooking.json").read_text()), query
+        )
+    if slug == "peertube":
+        return PeerTubeSource().parse(
+            json.loads((FIXTURES_DIR / "peertube/search_cooking.json").read_text()), query
+        )
+    if slug == "common_crawl":
+        return CommonCrawlRecipeSource().parse(
+            {
+                "html": (FIXTURES_DIR / "common_crawl/recipe_page.html").read_text(),
+                "url": "https://example.test/recipes/garlic-butter-pasta",
+            },
+            query,
+        )
+    return []
 
 
 def _cmd_sources(_: argparse.Namespace) -> int:
@@ -29,11 +60,14 @@ def _cmd_compare(args: argparse.Namespace) -> int:
 
     by_source: dict[str, list] = {}
     if args.fixtures:
+        # Deterministic, offline, reproducible — matches tests/test_compare_snapshot.py.
         for slug in REGISTRY:
             if only and slug not in only:
                 continue
-            by_source[slug] = []
-        # No live calls in --fixtures mode; the harness reports zeros so CI is reproducible.
+            try:
+                by_source[slug] = _load_fixture_records(slug, query)
+            except FileNotFoundError:
+                by_source[slug] = []
     elif os.environ.get("SPECINT_RUN_INTEGRATION") != "1":
         print(
             "refusing to hit live network without SPECINT_RUN_INTEGRATION=1; pass --fixtures for an offline dry run.",
