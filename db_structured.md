@@ -21,7 +21,7 @@ redefine them locally.**
 | Field             | Type             | Notes                                                                                    |
 | ----------------- | ---------------- | ---------------------------------------------------------------------------------------- |
 | `id`              | `str`            | `f"{source}:{source_native_id}"`. Stable across re-crawls.                               |
-| `source`          | `str`            | Source slug, e.g. `wikimedia`, `archive_org`, `peertube`, `common_crawl`.                |
+| `source`          | `str`            | Source slug: `wikimedia`, `wikimedia_category`, `archive_org`, `peertube`, `common_crawl`.|
 | `source_native_id`| `str`            | Whatever the upstream calls its primary key.                                             |
 | `url`             | `HttpUrl`        | Canonical landing page URL. **Never** a CDN URL.                                         |
 | `media_url`       | `HttpUrl \| None`| Direct media URL **only** if the license permits redistribution (CC0/CC-BY/CC-BY-SA/PD). |
@@ -59,9 +59,33 @@ redefine them locally.**
 
 ## `BenchmarkResult` (Pydantic model)
 
-Emitted by `specint.compare.harness.run`. One row per `(source, query)`
-pair plus an aggregate `total` row. Stored under
-`reports/compare-YYYY-MM-DD.json`.
+Emitted by `specint.compare.harness.run_comparison`. One row per
+`(source, query)` pair, plus an aggregate `__total__` row (sum across
+sources) and a `__dedup_total__` row (sum after cross-source dedup via
+`specint.quality.dedup`). Stored under `reports/compare-YYYY-MM-DD.json`.
+
+## `YieldReport` / `YieldEstimate` (Pydantic models)
+
+Emitted by `specint.compare.yield_estimate.estimate` and the
+`python -m specint yield` CLI. Per-source sampled aggregates are scaled
+by a documented `universe_multiplier` into an order-of-magnitude
+extrapolation of total license-clean records and hours. The report also
+carries `est_unique_after_dedup_records` so cross-source duplicates are
+not double-counted. Stored under `reports/yield-YYYY-MM-DD.json`.
+
+## Quality weights
+
+Component weights (sum 1.0) used by `specint.quality.metrics.score_record`:
+
+| Component            | Weight | Rationale                                     |
+| -------------------- | ------ | --------------------------------------------- |
+| `license_clean`      | 0.30   | Hard constraint; anything else is unusable.   |
+| `resolution`         | 0.15   | 720p+ is the floor for frame modelling.       |
+| `procedural_density` | 0.15   | Cooking-verb density predicts step richness.  |
+| `duration`           | 0.10   | Peaks at ~5 min; decays past 1h.              |
+| `text_density`       | 0.10   | Combined title + description + step chars.    |
+| `has_steps`          | 0.10   | Any step-text at all is a strong signal.      |
+| `language_signal`    | 0.10   | Declared BCP-47 tag OR English function-word density. |
 
 | Field                   | Type      | Notes                                       |
 | ----------------------- | --------- | ------------------------------------------- |
