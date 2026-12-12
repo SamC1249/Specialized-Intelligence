@@ -14,7 +14,7 @@ from __future__ import annotations
 import statistics
 from collections.abc import Iterable, Mapping
 
-from specint.quality import score_records
+from specint.quality import deduplicate, score_records
 from specint.records import BenchmarkResult, License, SourceQuery, VideoRecord
 
 
@@ -64,7 +64,13 @@ def run_comparison(
     by_source: Mapping[str, list[VideoRecord]],
     notes: str = "",
 ) -> list[BenchmarkResult]:
-    """Score, aggregate per source, and append a `__total__` row."""
+    """Score, aggregate per source, append `__total__`, then `__dedup_total__`.
+
+    `__dedup_total__` runs cross-source dedup (see `specint.quality.dedup`)
+    so yield estimates do not double-count the same video returned by two
+    adapters (e.g. a Commons file returned both by the search and the
+    category-member retrieval strategies).
+    """
     rows: list[BenchmarkResult] = []
     all_scored: list[VideoRecord] = []
     for source, records in sorted(by_source.items()):
@@ -72,4 +78,7 @@ def run_comparison(
         all_scored.extend(scored)
         rows.append(aggregate(source, query.terms, scored, notes=notes))
     rows.append(aggregate("__total__", query.terms, all_scored, notes=notes))
+    deduped = deduplicate(all_scored)
+    dedup_notes = f"{notes};post-dedup={len(deduped)}of{len(all_scored)}".lstrip(";")
+    rows.append(aggregate("__dedup_total__", query.terms, deduped, notes=dedup_notes))
     return rows

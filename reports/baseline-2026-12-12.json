@@ -1,0 +1,117 @@
+{
+  "query": {
+    "language": null,
+    "max_results": 25,
+    "terms": [
+      "cooking",
+      "recipe"
+    ]
+  },
+  "rows": [
+    {
+      "mean_quality": 0.38343055555555555,
+      "n_license_clean": 2,
+      "n_records": 3,
+      "notes": "fixture-baseline-v2",
+      "p50_quality": 0.48741666666666666,
+      "p90_quality": 0.49825,
+      "query_terms": [
+        "cooking",
+        "recipe"
+      ],
+      "source": "archive_org",
+      "total_duration_s": 1572.0,
+      "unique_authors": 3
+    },
+    {
+      "mean_quality": 0.620625,
+      "n_license_clean": 0,
+      "n_records": 1,
+      "notes": "fixture-baseline-v2",
+      "p50_quality": 0.620625,
+      "p90_quality": 0.620625,
+      "query_terms": [
+        "cooking",
+        "recipe"
+      ],
+      "source": "common_crawl",
+      "total_duration_s": 270.0,
+      "unique_authors": 1
+    },
+    {
+      "mean_quality": 0.53125,
+      "n_license_clean": 2,
+      "n_records": 2,
+      "notes": "fixture-baseline-v2",
+      "p50_quality": 0.414875,
+      "p90_quality": 0.647625,
+      "query_terms": [
+        "cooking",
+        "recipe"
+      ],
+      "source": "peertube",
+      "total_duration_s": 822.0,
+      "unique_authors": 2
+    },
+    {
+      "mean_quality": 0.5460152777777778,
+      "n_license_clean": 2,
+      "n_records": 2,
+      "notes": "fixture-baseline-v2",
+      "p50_quality": 0.48824999999999996,
+      "p90_quality": 0.6037805555555555,
+      "query_terms": [
+        "cooking",
+        "recipe"
+      ],
+      "source": "wikimedia",
+      "total_duration_s": 357.4,
+      "unique_authors": 2
+    },
+    {
+      "mean_quality": 0.5809407407407408,
+      "n_license_clean": 3,
+      "n_records": 3,
+      "notes": "fixture-baseline-v2",
+      "p50_quality": 0.583875,
+      "p90_quality": 0.6037805555555555,
+      "query_terms": [
+        "cooking",
+        "recipe"
+      ],
+      "source": "wikimedia_category",
+      "total_duration_s": 647.4,
+      "unique_authors": 3
+    },
+    {
+      "mean_quality": 0.5152972222222222,
+      "n_license_clean": 9,
+      "n_records": 11,
+      "notes": "fixture-baseline-v2",
+      "p50_quality": 0.5551666666666667,
+      "p90_quality": 0.620625,
+      "query_terms": [
+        "cooking",
+        "recipe"
+      ],
+      "source": "__total__",
+      "total_duration_s": 3668.8,
+      "unique_authors": 10
+    },
+    {
+      "mean_quality": 0.5064488888888888,
+      "n_license_clean": 8,
+      "n_records": 10,
+      "notes": "fixture-baseline-v2;post-dedup=10of11",
+      "p50_quality": 0.49825,
+      "p90_quality": 0.620625,
+      "query_terms": [
+        "cooking",
+        "recipe"
+      ],
+      "source": "__dedup_total__",
+      "total_duration_s": 3356.4,
+      "unique_authors": 10
+    }
+  ]
+}

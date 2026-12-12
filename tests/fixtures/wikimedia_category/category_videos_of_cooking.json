@@ -1,0 +1,65 @@
+{
+  "query": {
+    "pages": {
+      "12345": {
+        "pageid": 12345,
+        "title": "File:Cooking pasta carbonara.webm",
+        "imageinfo": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Cooking_pasta_carbonara.webm",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Cooking_pasta_carbonara.webm",
+            "mime": "video/webm",
+            "duration": 312.4,
+            "width": 1920,
+            "height": 1080,
+            "extmetadata": {
+              "LicenseShortName": {"value": "CC BY-SA 4.0"},
+              "LicenseUrl": {"value": "https://creativecommons.org/licenses/by-sa/4.0"},
+              "Artist": {"value": "Jane Cook"},
+              "DateTimeOriginal": {"value": "2024-03-12T10:00:00Z"}
+            }
+          }
+        ]
+      },
+      "22222": {
+        "pageid": 22222,
+        "title": "File:Saute onions tutorial.webm",
+        "imageinfo": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Saute_onions_tutorial.webm",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Saute_onions_tutorial.webm",
+            "mime": "video/webm",
+            "duration": 240.0,
+            "width": 1920,
+            "height": 1080,
+            "extmetadata": {
+              "LicenseShortName": {"value": "CC BY 4.0"},
+              "LicenseUrl": {"value": "https://creativecommons.org/licenses/by/4.0"},
+              "Artist": {"value": "Open Cookery Project"},
+              "DateTimeOriginal": {"value": "2025-07-01T09:00:00Z"}
+            }
+          }
+        ]
+      },
+      "33333": {
+        "pageid": 33333,
+        "title": "File:Deglaze a pan demo.webm",
+        "imageinfo": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Deglaze_a_pan_demo.webm",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Deglaze_a_pan_demo.webm",
+            "mime": "video/webm",
+            "duration": 95.0,
+            "width": 1280,
+            "height": 720,
+            "extmetadata": {
+              "LicenseShortName": {"value": "CC0"},
+              "LicenseUrl": {"value": "https://creativecommons.org/publicdomain/zero/1.0/"},
+              "Artist": {"value": "Culinary Commons"}
+            }
+          }
+        ]
+      }
+    }
+  }
+}
