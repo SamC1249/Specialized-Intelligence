@@ -42,8 +42,31 @@ jobs:
       - name: E2E compare (fixtures)
         run: |
           python -m specint compare --fixtures --terms cooking recipe \
+            --notes fixture-snapshot \
             --output reports/ci-compare.json
           test -s reports/ci-compare.json
+
+      - name: Contract tests (policy invariants + snapshot + static guards)
+        run: |
+          pytest -q \
+            tests/test_policy.py \
+            tests/test_no_bytes_fetch.py \
+            tests/test_compare_snapshot.py
+
+      - name: Verify --fixtures matches committed snapshot
+        run: |
+          python - <<'PY'
+          import json, sys
+          snap = json.loads(open("tests/snapshots/fixture-compare.json").read())
+          live = json.loads(open("reports/ci-compare.json").read())
+          if snap != live:
+              import difflib
+              a = json.dumps(snap, indent=2, sort_keys=True).splitlines(keepends=True)
+              b = json.dumps(live, indent=2, sort_keys=True).splitlines(keepends=True)
+              sys.stdout.writelines(difflib.unified_diff(a, b, "snapshot", "live"))
+              sys.exit(1)
+          print("snapshot matches --fixtures output")
+          PY
 
       - name: Upload comparison report
         if: matrix.python-version == '3.12'

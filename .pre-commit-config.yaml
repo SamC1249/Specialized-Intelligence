@@ -22,3 +22,9 @@ repos:
         language: system
         pass_filenames: false
         stages: [pre-push]
+      - id: check-plan-log
+        name: lint plan.md entry format
+        entry: python scripts/check_plan_log.py plan.md
+        language: system
+        pass_filenames: false
+        files: ^plan\.md$
