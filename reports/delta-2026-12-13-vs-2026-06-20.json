@@ -1,0 +1,248 @@
+{
+  "baseline_path": "reports/baseline-2026-06-20.json",
+  "candidate_path": "reports/compare-2026-12-13.json",
+  "regressions": [],
+  "rows": [
+    {
+      "mean_quality": {
+        "baseline": 0.4991463541666667,
+        "candidate": 0.5268981481481482,
+        "delta": 0.027751793981481476
+      },
+      "n_cross_source_dupes": {
+        "baseline": 0.0,
+        "candidate": 0.0,
+        "delta": 0.0
+      },
+      "n_license_clean": {
+        "baseline": 6.0,
+        "candidate": 7.0,
+        "delta": 1.0
+      },
+      "n_records": {
+        "baseline": 8.0,
+        "candidate": 9.0,
+        "delta": 1.0
+      },
+      "n_unique": {
+        "baseline": 0.0,
+        "candidate": 9.0,
+        "delta": 9.0
+      },
+      "p50_quality": {
+        "baseline": 0.5309375000000001,
+        "candidate": 0.5175,
+        "delta": -0.013437500000000102
+      },
+      "p90_quality": {
+        "baseline": 0.6964375,
+        "candidate": 0.6964375,
+        "delta": 0.0
+      },
+      "source": "__total__",
+      "total_duration_s": {
+        "baseline": 3021.4,
+        "candidate": 3426.0,
+        "delta": 404.5999999999999
+      },
+      "unique_authors": {
+        "baseline": 8.0,
+        "candidate": 9.0,
+        "delta": 1.0
+      }
+    },
+    {
+      "mean_quality": {
+        "baseline": 0.3584791666666667,
+        "candidate": 0.398234375,
+        "delta": 0.03975520833333329
+      },
+      "n_cross_source_dupes": {
+        "baseline": 0.0,
+        "candidate": 0.0,
+        "delta": 0.0
+      },
+      "n_license_clean": {
+        "baseline": 2.0,
+        "candidate": 3.0,
+        "delta": 1.0
+      },
+      "n_records": {
+        "baseline": 3.0,
+        "candidate": 4.0,
+        "delta": 1.0
+      },
+      "n_unique": {
+        "baseline": 0.0,
+        "candidate": 4.0,
+        "delta": 4.0
+      },
+      "p50_quality": {
+        "baseline": 0.48112499999999997,
+        "candidate": 0.497375,
+        "delta": 0.016250000000000042
+      },
+      "p90_quality": {
+        "baseline": 0.497375,
+        "candidate": 0.5175,
+        "delta": 0.02012499999999995
+      },
+      "source": "archive_org",
+      "total_duration_s": {
+        "baseline": 1572.0,
+        "candidate": 1884.0,
+        "delta": 312.0
+      },
+      "unique_authors": {
+        "baseline": 3.0,
+        "candidate": 4.0,
+        "delta": 1.0
+      }
+    },
+    {
+      "mean_quality": {
+        "baseline": 0.5309375000000001,
+        "candidate": 0.7340104166666668,
+        "delta": 0.20307291666666671
+      },
+      "n_cross_source_dupes": {
+        "baseline": 0.0,
+        "candidate": 0.0,
+        "delta": 0.0
+      },
+      "n_license_clean": {
+        "baseline": 0.0,
+        "candidate": 1.0,
+        "delta": 1.0
+      },
+      "n_records": {
+        "baseline": 1.0,
+        "candidate": 2.0,
+        "delta": 1.0
+      },
+      "n_unique": {
+        "baseline": 0.0,
+        "candidate": 2.0,
+        "delta": 2.0
+      },
+      "p50_quality": {
+        "baseline": 0.5309375000000001,
+        "candidate": 0.5476041666666668,
+        "delta": 0.01666666666666672
+      },
+      "p90_quality": {
+        "baseline": 0.5309375000000001,
+        "candidate": 0.9204166666666667,
+        "delta": 0.3894791666666666
+      },
+      "source": "common_crawl",
+      "total_duration_s": {
+        "baseline": 270.0,
+        "candidate": 675.0,
+        "delta": 405.0
+      },
+      "unique_authors": {
+        "baseline": 1.0,
+        "candidate": 2.0,
+        "delta": 1.0
+      }
+    },
+    {
+      "mean_quality": {
+        "baseline": 0.571875,
+        "candidate": 0.571875,
+        "delta": 0.0
+      },
+      "n_cross_source_dupes": {
+        "baseline": 0.0,
+        "candidate": 0.0,
+        "delta": 0.0
+      },
+      "n_license_clean": {
+        "baseline": 2.0,
+        "candidate": 2.0,
+        "delta": 0.0
+      },
+      "n_records": {
+        "baseline": 2.0,
+        "candidate": 2.0,
+        "delta": 0.0
+      },
+      "n_unique": {
+        "baseline": 0.0,
+        "candidate": 2.0,
+        "delta": 2.0
+      },
+      "p50_quality": {
+        "baseline": 0.4473125,
+        "candidate": 0.4473125,
+        "delta": 0.0
+      },
+      "p90_quality": {
+        "baseline": 0.6964375,
+        "candidate": 0.6964375,
+        "delta": 0.0
+      },
+      "source": "peertube",
+      "total_duration_s": {
+        "baseline": 822.0,
+        "candidate": 822.0,
+        "delta": 0.0
+      },
+      "unique_authors": {
+        "baseline": 2.0,
+        "candidate": 2.0,
+        "delta": 0.0
+      }
+    },
+    {
+      "mean_quality": {
+        "baseline": 0.6215229166666667,
+        "candidate": 0.6215229166666667,
+        "delta": 0.0
+      },
+      "n_cross_source_dupes": {
+        "baseline": 0.0,
+        "candidate": 1.0,
+        "delta": 1.0
+      },
+      "n_license_clean": {
+        "baseline": 2.0,
+        "candidate": 2.0,
+        "delta": 0.0
+      },
+      "n_records": {
+        "baseline": 2.0,
+        "candidate": 2.0,
+        "delta": 0.0
+      },
+      "n_unique": {
+        "baseline": 0.0,
+        "candidate": 1.0,
+        "delta": 1.0
+      },
+      "p50_quality": {
+        "baseline": 0.537375,
+        "candidate": 0.537375,
+        "delta": 0.0
+      },
+      "p90_quality": {
+        "baseline": 0.7056708333333334,
+        "candidate": 0.7056708333333334,
+        "delta": 0.0
+      },
+      "source": "wikimedia",
+      "total_duration_s": {
+        "baseline": 357.4,
+        "candidate": 357.4,
+        "delta": 0.0
+      },
+      "unique_authors": {
+        "baseline": 2.0,
+        "candidate": 2.0,
+        "delta": 0.0
+      }
+    }
+  ],
+  "threshold": 0.0
+}
