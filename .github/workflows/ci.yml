@@ -31,10 +31,16 @@ jobs:
       - name: Format check (ruff)
         run: ruff format --check .
 
-      - name: Type check (mypy, best-effort)
-        run: mypy src || true
+      - name: Type check (mypy)
+        run: mypy src
 
-      - name: Tests (offline)
+      - name: Security scan (bandit)
+        run: bandit -q -r src -ll
+
+      - name: Credential scan (local script)
+        run: python scripts/scan_secrets.py src tests scripts docs reports
+
+      - name: Tests (offline, with coverage)
         env:
           SPECINT_RUN_INTEGRATION: "0"
         run: pytest -q --cov=specint --cov-report=term-missing
@@ -42,8 +48,16 @@ jobs:
       - name: E2E compare (fixtures)
         run: |
           python -m specint compare --fixtures --terms cooking recipe \
+            --notes fixture-baseline \
             --output reports/ci-compare.json
           test -s reports/ci-compare.json
+
+      - name: Benchmark regression gate
+        run: |
+          python scripts/check_regression.py \
+            --baseline reports/baseline-2026-06-20.json \
+            --candidate reports/ci-compare.json \
+            --abs-tol 0.05
 
       - name: Upload comparison report
         if: matrix.python-version == '3.12'

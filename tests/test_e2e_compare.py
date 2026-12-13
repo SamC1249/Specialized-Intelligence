@@ -13,33 +13,13 @@ from pathlib import Path
 
 from specint.compare import run_comparison
 from specint.records import SourceQuery
-from specint.sources.archive_org import ArchiveOrgSource
-from specint.sources.common_crawl import CommonCrawlRecipeSource
-from specint.sources.peertube import PeerTubeSource
-from specint.sources.wikimedia import WikimediaCommonsSource
+from specint.sources import load_fixture_records
 
 
 def test_e2e_offline_compare_across_all_sources(fixtures_dir: Path, tmp_path: Path):
     query = SourceQuery(terms=["cooking", "recipe"], max_results=25)
 
-    by_source = {
-        "wikimedia": WikimediaCommonsSource().parse(
-            json.loads((fixtures_dir / "wikimedia/search_pasta.json").read_text()), query
-        ),
-        "archive_org": ArchiveOrgSource().parse(
-            json.loads((fixtures_dir / "archive_org/search_cooking.json").read_text()), query
-        ),
-        "peertube": PeerTubeSource().parse(
-            json.loads((fixtures_dir / "peertube/search_cooking.json").read_text()), query
-        ),
-        "common_crawl": CommonCrawlRecipeSource().parse(
-            {
-                "html": (fixtures_dir / "common_crawl/recipe_page.html").read_text(),
-                "url": "https://example.test/recipes/garlic-butter-pasta",
-            },
-            query,
-        ),
-    }
+    by_source = load_fixture_records(query, fixtures_dir=fixtures_dir)
 
     rows = run_comparison(query, by_source, notes="e2e-fixture")
 
