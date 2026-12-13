@@ -74,7 +74,16 @@ pair plus an aggregate `total` row. Stored under
 | `p50_quality`           | `float`   | Median quality.                             |
 | `p90_quality`           | `float`   |                                             |
 | `unique_authors`        | `int`     | Heuristic for diversity.                    |
+| `n_unique`              | `int`     | Records surviving cross-source dedup. For `__total__`, equals the de-duplicated universe. |
+| `n_cross_source_dupes`  | `int`     | Records in this source that share a fingerprint with a first-seen record from another source. |
 | `notes`                 | `str`     | Free-form, e.g. fixture name in CI runs.    |
+
+Cross-source dedup rule (see `specint.compare.dedup`):
+two records collapse into one iff all three hold — (a) normalized title
+(lowercased, alphanumerics only) is identical; (b) duration buckets to
+the same 15-second bin; (c) both records carry a non-empty author that
+matches case-insensitively. First-seen (by `(source, id)` lexical sort)
+wins; others are counted as duplicates.
 
 ## Frontend / API contract (placeholder)
 
