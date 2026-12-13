@@ -11,7 +11,7 @@ from pathlib import Path
 
 from specint.compare import run_comparison
 from specint.records import SourceQuery
-from specint.sources import REGISTRY
+from specint.sources import REGISTRY, load_fixture_records
 
 DEFAULT_TERMS = ["cooking", "recipe"]
 
@@ -29,11 +29,7 @@ def _cmd_compare(args: argparse.Namespace) -> int:
 
     by_source: dict[str, list] = {}
     if args.fixtures:
-        for slug in REGISTRY:
-            if only and slug not in only:
-                continue
-            by_source[slug] = []
-        # No live calls in --fixtures mode; the harness reports zeros so CI is reproducible.
+        by_source = load_fixture_records(query, only=only)  # offline, deterministic
     elif os.environ.get("SPECINT_RUN_INTEGRATION") != "1":
         print(
             "refusing to hit live network without SPECINT_RUN_INTEGRATION=1; pass --fixtures for an offline dry run.",

@@ -41,6 +41,14 @@ def parse_iso8601_duration(value: str | None) -> float | None:
     )
 
 
+def _split_keywords(raw: Any) -> list[str]:
+    if isinstance(raw, str):
+        return [k.strip() for k in raw.split(",") if k.strip()]
+    if isinstance(raw, list):
+        return [str(k).strip() for k in raw if str(k).strip()]
+    return []
+
+
 def _walk_jsonld(node: Any) -> list[dict[str, Any]]:
     """Yield every dict in a (possibly nested) JSON-LD structure."""
     out: list[dict[str, Any]] = []
@@ -121,7 +129,7 @@ def parse_recipe_html(html: str, page_url: str, query: SourceQuery) -> list[Vide
             id=f"common_crawl:{native_id}",
             source="common_crawl",
             source_native_id=native_id,
-            url=page_url,
+            url=page_url,  # type: ignore[arg-type]  # pydantic AnyHttpUrl coerces at validation
             media_url=None,
             title=_safe_str(v.get("name") or (recipe.get("name") if recipe else "")),
             description=_safe_str(
@@ -141,15 +149,7 @@ def parse_recipe_html(html: str, page_url: str, query: SourceQuery) -> list[Vide
             )
             or None,
             published_at=_parse_iso(_safe_str(v.get("uploadDate")) or None),
-            keywords=[
-                k
-                for k in (
-                    recipe.get("keywords").split(",")
-                    if recipe and isinstance(recipe.get("keywords"), str)
-                    else []
-                )
-                if k.strip()
-            ],
+            keywords=_split_keywords(recipe.get("keywords") if recipe else None),
             recipe_steps=[s for s in steps if s],
             provenance=prov,
         )
