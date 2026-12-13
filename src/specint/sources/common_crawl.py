@@ -68,7 +68,7 @@ def _safe_str(value: Any) -> str:
         return ""
     if isinstance(value, str):
         return value
-    if isinstance(value, (list, tuple)) and value:
+    if isinstance(value, list | tuple) and value:
         return _safe_str(value[0])
     return str(value)
 
@@ -80,6 +80,49 @@ def _parse_iso(value: str | None) -> datetime | None:
         return datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError:
         return None
+
+
+_CC_URL_PREFIX = "https://creativecommons.org/"
+
+
+def _classify_cc_url(url: str | None) -> tuple[License, str | None]:
+    if not url:
+        return License.UNKNOWN, None
+    u = url.strip()
+    low = u.lower()
+    if not (low.startswith("http://creativecommons.org/") or low.startswith(_CC_URL_PREFIX)):
+        return License.UNKNOWN, None
+    if "/licenses/by-nc" in low or "/licenses/by-nd" in low:
+        return License.RESTRICTED, u
+    if "/publicdomain/zero" in low:
+        return License.CC0, u
+    if "/publicdomain/" in low:
+        return License.PUBLIC_DOMAIN, u
+    if "/licenses/by-sa" in low:
+        return License.CC_BY_SA, u
+    if "/licenses/by" in low:
+        return License.CC_BY, u
+    return License.UNKNOWN, None
+
+
+def detect_page_license(soup: BeautifulSoup) -> tuple[License, str | None]:
+    """Infer the **page-level** license. Only `creativecommons.org`
+    URLs are trusted; anything else stays `UNKNOWN` so we never bulk-
+    redistribute media whose page license we can't verify."""
+    for link in soup.find_all("link", attrs={"rel": True}):
+        rel = link.get("rel")
+        rel_values = rel if isinstance(rel, list) else [rel]
+        if any((r or "").lower() == "license" for r in rel_values):
+            lic, url = _classify_cc_url(link.get("href"))
+            if lic is not License.UNKNOWN:
+                return lic, url
+    for meta in soup.find_all("meta"):
+        key = (meta.get("name") or meta.get("property") or "").lower()
+        if key in {"dcterms.rights", "og:license", "license"}:
+            lic, url = _classify_cc_url(meta.get("content"))
+            if lic is not License.UNKNOWN:
+                return lic, url
+    return License.UNKNOWN, None
 
 
 def parse_recipe_html(html: str, page_url: str, query: SourceQuery) -> list[VideoRecord]:
@@ -94,6 +137,8 @@ def parse_recipe_html(html: str, page_url: str, query: SourceQuery) -> list[Vide
     videos = [b for b in blocks if "VideoObject" in _node_types(b)]
     recipes = [b for b in blocks if "Recipe" in _node_types(b)]
     recipe = recipes[0] if recipes else None
+
+    page_license, page_license_url = detect_page_license(soup)
 
     prov = Provenance(
         extractor=__name__,
@@ -129,11 +174,11 @@ def parse_recipe_html(html: str, page_url: str, query: SourceQuery) -> list[Vide
             ),
             language=None,
             duration_s=parse_iso8601_duration(v.get("duration")),
-            width=int(v["width"]) if isinstance(v.get("width"), (int, float)) else None,
-            height=int(v["height"]) if isinstance(v.get("height"), (int, float)) else None,
+            width=int(v["width"]) if isinstance(v.get("width"), int | float) else None,
+            height=int(v["height"]) if isinstance(v.get("height"), int | float) else None,
             fps=None,
-            license=License.UNKNOWN,
-            license_url=None,
+            license=page_license,
+            license_url=page_license_url,
             author=_safe_str(
                 (v.get("author") or {}).get("name")
                 if isinstance(v.get("author"), dict)

@@ -1,0 +1,17 @@
+{
+  "response": {
+    "docs": [
+      {
+        "identifier": "CookingPastaCarbonaraReup",
+        "title": "Cooking pasta carbonara (re-upload from Wikimedia Commons)",
+        "description": "Mirror of a Commons CC-BY-SA original.",
+        "creator": "Jane Cook",
+        "subject": ["cooking", "pasta", "carbonara"],
+        "language": "eng",
+        "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "runtime": "0:05:12",
+        "publicdate": "2024-03-13T00:00:00Z"
+      }
+    ]
+  }
+}

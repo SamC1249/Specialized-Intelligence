@@ -47,13 +47,18 @@ def test_e2e_offline_compare_across_all_sources(fixtures_dir: Path, tmp_path: Pa
     assert sources_seen == {"wikimedia", "archive_org", "peertube", "common_crawl", "__total__"}
 
     total = next(r for r in rows if r.source == "__total__")
-    per_source_total = sum(r.n_records for r in rows if r.source != "__total__")
-    assert total.n_records == per_source_total
+    per_source_raw = sum(r.n_records for r in rows if r.source != "__total__")
+    per_source_dupes = sum(r.n_cross_source_dupes for r in rows if r.source != "__total__")
+    # __total__.n_records reports unique records; raw per-source counts minus
+    # cross-source duplicates must agree with it.
+    assert total.n_records == per_source_raw - per_source_dupes
     assert total.n_records > 0
+    assert total.n_unique == total.n_records
 
     # License-clean count must be monotonically <= n_records.
     for row in rows:
         assert row.n_license_clean <= row.n_records
+        assert row.n_unique + row.n_cross_source_dupes == row.n_records
 
     # Persist a sample report to validate the JSON serialisation contract.
     payload = {

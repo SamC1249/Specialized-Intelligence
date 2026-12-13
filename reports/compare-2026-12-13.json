@@ -1,0 +1,116 @@
+{
+  "domain": "cooking",
+  "query": {
+    "language": "en",
+    "max_results": 25,
+    "terms": [
+      "cooking",
+      "recipe",
+      "how to cook",
+      "kitchen",
+      "chef"
+    ]
+  },
+  "rows": [
+    {
+      "mean_quality": 0.398234375,
+      "n_cross_source_dupes": 0,
+      "n_license_clean": 3,
+      "n_records": 4,
+      "n_unique": 4,
+      "notes": "2026-12-13 baseline (dedup+domain+cc-license)",
+      "p50_quality": 0.497375,
+      "p90_quality": 0.5175,
+      "query_terms": [
+        "cooking",
+        "recipe",
+        "how to cook",
+        "kitchen",
+        "chef"
+      ],
+      "source": "archive_org",
+      "total_duration_s": 1884.0,
+      "unique_authors": 4
+    },
+    {
+      "mean_quality": 0.7340104166666668,
+      "n_cross_source_dupes": 0,
+      "n_license_clean": 1,
+      "n_records": 2,
+      "n_unique": 2,
+      "notes": "2026-12-13 baseline (dedup+domain+cc-license)",
+      "p50_quality": 0.5476041666666668,
+      "p90_quality": 0.9204166666666667,
+      "query_terms": [
+        "cooking",
+        "recipe",
+        "how to cook",
+        "kitchen",
+        "chef"
+      ],
+      "source": "common_crawl",
+      "total_duration_s": 675.0,
+      "unique_authors": 2
+    },
+    {
+      "mean_quality": 0.571875,
+      "n_cross_source_dupes": 0,
+      "n_license_clean": 2,
+      "n_records": 2,
+      "n_unique": 2,
+      "notes": "2026-12-13 baseline (dedup+domain+cc-license)",
+      "p50_quality": 0.4473125,
+      "p90_quality": 0.6964375,
+      "query_terms": [
+        "cooking",
+        "recipe",
+        "how to cook",
+        "kitchen",
+        "chef"
+      ],
+      "source": "peertube",
+      "total_duration_s": 822.0,
+      "unique_authors": 2
+    },
+    {
+      "mean_quality": 0.6215229166666667,
+      "n_cross_source_dupes": 1,
+      "n_license_clean": 2,
+      "n_records": 2,
+      "n_unique": 1,
+      "notes": "2026-12-13 baseline (dedup+domain+cc-license)",
+      "p50_quality": 0.537375,
+      "p90_quality": 0.7056708333333334,
+      "query_terms": [
+        "cooking",
+        "recipe",
+        "how to cook",
+        "kitchen",
+        "chef"
+      ],
+      "source": "wikimedia",
+      "total_duration_s": 357.4,
+      "unique_authors": 2
+    },
+    {
+      "mean_quality": 0.5268981481481482,
+      "n_cross_source_dupes": 0,
+      "n_license_clean": 7,
+      "n_records": 9,
+      "n_unique": 9,
+      "notes": "2026-12-13 baseline (dedup+domain+cc-license)",
+      "p50_quality": 0.5175,
+      "p90_quality": 0.6964375,
+      "query_terms": [
+        "cooking",
+        "recipe",
+        "how to cook",
+        "kitchen",
+        "chef"
+      ],
+      "source": "__total__",
+      "total_duration_s": 3426.0,
+      "unique_authors": 9
+    }
+  ]
+}
