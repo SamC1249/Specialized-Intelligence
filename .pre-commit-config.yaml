@@ -16,6 +16,22 @@ repos:
       - id: ruff-format
   - repo: local
     hooks:
+      - id: scan-secrets
+        name: scan for credential-like strings
+        entry: python scripts/scan_secrets.py
+        language: system
+        pass_filenames: false
+        args: ["src", "tests", "scripts", "docs", "reports"]
+      - id: mypy
+        name: mypy (strict-ish on src)
+        entry: mypy src
+        language: system
+        pass_filenames: false
+      - id: bandit
+        name: bandit (security scan on src)
+        entry: bandit -q -r src -ll
+        language: system
+        pass_filenames: false
       - id: pytest-quick
         name: pytest (offline)
         entry: pytest -q
